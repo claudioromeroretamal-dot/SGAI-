@@ -1,6 +1,7 @@
 import {
   AssistantAnswer,
   Contract,
+  DocumentSummaryResponse,
   PlanningAlert,
   PlanningInsights,
   PlanningItem,
@@ -39,13 +40,22 @@ export const api = {
   supplierCategoriesSummary: () => getJson<SupplierCategorySummary[]>("/suppliers/categories/summary"),
   supplierIntegrationsStatus: () => getJson<SupplierIntegrationStatus[]>("/suppliers/integrations/status"),
   contracts: () => getJson<Contract[]>("/contracts"),
-  askAssistant: async (question: string): Promise<AssistantAnswer> => {
+  askAssistant: async (question: string, module?: string): Promise<AssistantAnswer> => {
     const res = await fetch(`${API_BASE}/ai/ask`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question })
+      body: JSON.stringify({ question, module })
     });
     if (!res.ok) throw new Error(`API error ${res.status}`);
     return (await res.json()) as AssistantAnswer;
+  },
+  summarizeDocument: async (title: string, content: string): Promise<DocumentSummaryResponse> => {
+    const res = await fetch(`${API_BASE}/ai/summarize-document`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, content })
+    });
+    if (!res.ok) throw new Error(`API error ${res.status}`);
+    return (await res.json()) as DocumentSummaryResponse;
   }
 };

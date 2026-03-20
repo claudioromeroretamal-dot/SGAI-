@@ -59,3 +59,11 @@ make run-frontend
 - Diseño preparado para autenticación con **Microsoft Entra ID**.
 - API modular por dominios para escalar servicios independientes.
 - Persistencia inicial en PostgreSQL para transición desde stubs a operación real.
+
+
+## Endpoints IA
+
+- `POST /api/v1/ai/ask`
+- `POST /api/v1/ai/summarize-document`
+
+Configura `OPENAI_API_KEY` para habilitar respuestas vía OpenAI; sin clave, opera en modo heurístico (`rule-engine`).

@@ -128,7 +128,25 @@ export type Contract = {
   document_count: number;
 };
 
+export type ModuleAnswer = {
+  module: string;
+  summary: string;
+  findings: string[];
+};
+
 export type AssistantAnswer = {
   answer: string;
+  module_responses: ModuleAnswer[];
+  detected_risks: string[];
+  detected_expirations: string[];
   suggested_actions: string[];
+  source: string;
+};
+
+export type DocumentSummaryResponse = {
+  title: string;
+  summary: string;
+  key_points: string[];
+  risks: string[];
+  actions: string[];
 };
